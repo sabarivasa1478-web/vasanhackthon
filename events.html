@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>All Events</h2>
+  <form method="get" action="{{ url_for('events') }}">
+    <input name="q" placeholder="Search events" value="{{ query }}">
+    <button>Search</button>
+  </form>
+
+  <ul class="events">
+    {% for e in events %}
+      <li>
+        <strong>{{ e.title }}</strong>
+        <div class="meta">{{ e.date.strftime("%Y-%m-%d %H:%M") if e.date else e.get('date') }} — {{ e.location }}</div>
+        <p>{{ e.description }}</p>
+        <a href="{{ url_for('event_detail', event_id=e._id) }}">Details</a>
+
+        {% if user %}
+          <button onclick="toggleBookmark('{{ e._id }}', this)">
+            {% if e._id in (user.bookmarks or []) %}Bookmarked{% else %}Bookmark{% endif %}
+          </button>
+        {% else %}
+          <a href="{{ url_for('login') }}">Log in to bookmark</a>
+        {% endif %}
+      </li>
+    {% else %}
+      <li>No events found.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

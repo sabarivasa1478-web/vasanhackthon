@@ -1,0 +1,15 @@
+body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; background: #f9f9f9; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+nav a { margin-left: 0.8rem; text-decoration:none; color:#333; }
+.events { list-style:none; padding:0; }
+.events li { background:white; padding:0.8rem; margin-bottom:0.6rem; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.meta { color:#666; font-size:0.9rem; margin-bottom:0.4rem; }
+button.bookmarked { background: #0b8; color:white; border:none; padding:6px 10px; border-radius:4px; }
+button { padding:6px 10px; border-radius:4px; }
+.flashes .flash { padding:0.5rem; margin-bottom:0.6rem; border-radius:4px; }
+.flash.success { background:#e6ffed; border:1px solid #b4eec0; }
+.flash.danger { background:#ffe6e6; border:1px solid #f2b3b3; }
+.flash.warning {
+    background: #fff4ac;
+    border: 1px solid #f1d7a8;
+}

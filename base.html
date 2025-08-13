@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Festival Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('index') }}">Festival Planner</a></h1>
+    <nav>
+      <a href="{{ url_for('events') }}">Events</a>
+      {% if user %}
+        <a href="{{ url_for('bookmarks') }}">Bookmarks</a>
+        <span class="muted">Hi, {{ user.username }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <small>Festival Planner — demo</small>
+  </footer>
+
+  <script>
+  async function toggleBookmark(eventId, btn){
+    btn.disabled = true;
+    try{
+      const res = await fetch('/bookmark/' + eventId, {method:'POST'});
+      const j = await res.json();
+      if(j.action === 'added'){
+        btn.textContent = 'Bookmarked';
+        btn.classList.add('bookmarked');
+      } else {
+        btn.textContent = 'Bookmark';
+        btn.classList.remove('bookmarked');
+      }
+    }catch(e){
+      console.error(e);
+      alert('Error toggling bookmark.');
+    } finally { btn.disabled = false; }
+  }
+  </script>
+</body>
+</html>
